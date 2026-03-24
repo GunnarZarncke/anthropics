@@ -24,6 +24,11 @@ It adds:
 The moral:
 many "anthropic" disagreements are really disagreements about
 which evaluation map is intended.
+
+This module deliberately separates:
+- world-only updating (`worldPosteriorOnly`);
+- centered updating (`worldPosterior` with a selector);
+- decision criteria (`expectedGlobal`, `expectedLocalRepeated`, `expectedCentered`).
 -/
 noncomputable section
 

@@ -12,6 +12,14 @@ open BigOperators
 namespace Anthropics
 noncomputable section
 
+/-!
+# Core Anthropic Framework
+
+This module is intentionally domain-neutral. It defines the reusable mathematical
+language used by concrete case studies (such as Sleeping Beauty), without encoding
+any one puzzle directly.
+-/
+
 /-
   Core idea:
   - W : worlds
@@ -53,6 +61,11 @@ structure WorldPrior (W : Type) [Fintype W] where
 A selector is the extra anthropic ingredient.
 Given a world and a perspective, it says how that perspective is weighted.
 This is where halfer/thirder/SSA/SIA-like differences live.
+
+Interpretation note:
+the selector is usually not fixed by empirical setup alone. It is a modeling
+choice introduced to close an underdetermined centered-conditioning problem.
+In that sense, it is an explicit theoretical artifact.
 -/
 structure Selector (W P : Type) [Centered W P] where
   locWeight : W → P → ℝ
@@ -173,6 +186,10 @@ variable {W P O : Type} [Centered W P] [Fintype W] [Fintype P]
 A problem statement without a selector is not yet enough to determine
 centered posteriors. This is the formal place where "misspecification"
 can live.
+
+Philosophically: selector-free data often leaves multiple centered updates
+compatible with the same setup. Adding a selector is a completion step, not a
+measurement result.
 -/
 structure UnderspecifiedProblem where
   model : Model W P O

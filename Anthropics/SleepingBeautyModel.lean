@@ -3,6 +3,22 @@ import Anthropics.Core
 namespace Anthropics
 noncomputable section
 
+/-!
+# Sleeping Beauty Model (Centered Layer)
+
+This module is the Sleeping Beauty-specific instantiation of the generic framework
+from `Anthropics.Core`.
+
+For readers unfamiliar with Lean:
+- "worlds" are uncentered possibilities (`heads`, `tails`);
+- "perspectives" are centered awakening-states (`HM`, `TM`, `TT`);
+- a `Selector` is the explicit anthropic ingredient that says how centered states
+  are weighted inside each world.
+
+The purpose of this file is to make the selector choice explicit and then prove the
+resulting centered posteriors for the standard evidence events (`awake`, `monday`).
+-/
+
 /-
   Sleeping Beauty
 -/
@@ -100,6 +116,13 @@ def fairPrior : WorldPrior World where
           cases w <;> norm_num)
         ⟨World.heads, by simp, by norm_num⟩)
 
+/-!
+## Theory A: Centered Awakening-Count
+
+This is the thirder-like centered rule: each actual awakening gets equal local
+weight (`1`) inside its world.
+-/
+
 /-
   Theory 1: "Centered-conditioning / thirder-like"
   Each actual awakening gets equal within-world local weight 1.
@@ -116,6 +139,17 @@ def thirderSelector : Selector World Perspective where
   supports_center := by
     intro w p h
     simp [thirderLocWeight, h]
+
+/-!
+## Theory B: Centered Split-World-Mass
+
+This is a halfer-like centered rule: each world has fixed total local mass, then
+that mass is split over centered states in the world.
+
+In this model:
+- heads has one centered state, so it gets local weight `1`;
+- tails has two centered states, so each gets local weight `1/2`.
+-/
 
 /-
   Theory 2: "Halfer-like"
@@ -249,6 +283,12 @@ private lemma headsNumerator_splitWorldMass_monday :
   - thirderSelector gives P(heads | monday) = 1/2
   - splitWorldMass centered selector gives P(heads | monday) = 2/3
     (because centered tails-Monday carries only half the tails local mass).
+-/
+/-!
+## Main centered posterior results
+
+Theorems in this section are stated with `centered` in their names to emphasize
+that they are selector-dependent centered updates rather than world-only updates.
 -/
 
 theorem thirder_centered_heads_given_awake :
