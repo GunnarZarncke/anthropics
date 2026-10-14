@@ -123,6 +123,18 @@ lemma worldPosterior_eq_worldPosteriorNZ
     worldPosterior π σ E w = worldPosteriorNZ π σ E hZ w := by
   simp [worldPosterior, hZ]
 
+/--
+Posterior credence in a centered proposition `A` (e.g. "today is Tuesday",
+"my species is long-lived") after conditioning on centered evidence `E`.
+Returns `0` in the degenerate zero-mass case.
+-/
+def centeredPosterior
+    [Fintype P] [Fintype W] [Centered W P]
+    (π : WorldPrior W) (σ : Selector W P) (E A : Evidence P) : ℝ :=
+  let Z := evidenceMass π σ E
+  if _h : Z = 0 then 0
+  else (∑ p, if A p then postWeight π σ E p else 0) / Z
+
 end Core
 
 /-

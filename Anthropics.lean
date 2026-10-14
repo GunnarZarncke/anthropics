@@ -3,3 +3,5 @@
 import Anthropics.Core
 import Anthropics.SleepingBeauty
 
+import Anthropics.PPA
+import Anthropics.PPAExamples
