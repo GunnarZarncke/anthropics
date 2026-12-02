@@ -5,3 +5,9 @@ import Anthropics.SleepingBeauty
 
 import Anthropics.PPA
 import Anthropics.PPAExamples
+
+import Anthropics.SOA
+import Anthropics.SOAExamples
+
+import Anthropics.PBR
+import Anthropics.PBRExamples

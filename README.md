@@ -6,7 +6,12 @@ Sleeping Beauty problem and its nearby distinctions.
 The project is written so that:
 - generic anthropic machinery lives in `Anthropics/Core.lean`,
 - Sleeping Beauty-specific modeling lives in `Anthropics/SleepingBeautyModel.lean`,
-- decision-theoretic and world-only extensions live in `Anthropics/SleepingBeauty.lean`.
+- decision-theoretic and world-only extensions live in `Anthropics/SleepingBeauty.lean`,
+- each further theory of anthropics gets a general module plus an examples module:
+  - `PPA` / `PPAExamples`: Parametric Process Assumption, also home of the SIA and
+    SSA selectors;
+  - `SOA` / `SOAExamples`: Stream of Observations Assumption;
+  - `PBR` / `PBRExamples`: Perspective-Based Reasoning.
 
 ## What this formalization is for
 
@@ -42,6 +47,10 @@ So the selector is treated as a deliberate modeling **artifact**:
 This is exactly what the fault-line theorem shows:
 same prior + same evidence + different selector can yield different posteriors.
 
+The SOA is different: it does not choose a selector separately. It derives the
+selector from the world model it adopts. See
+[SOA: how it relates to selectors](docs/positions/soa.md#how-the-soa-relates-to-selectors).
+
 ## Reading map (for non-Lean readers)
 
 If you do not know Lean, read in this order:
@@ -57,60 +66,31 @@ If you do not know Lean, read in this order:
 3. `Anthropics/SleepingBeauty.lean`
    - adds world-only conditioning and betting semantics
    - shows why 1/3 vs 1/2 can both appear, depending on what is being evaluated
+4. `Anthropics/PPA.lean`
+   - defines `observerCount` and the general `siaSelector` / `ssaSelector`, used by
+     the later modules for comparison
+   - then the PPA selector itself
+5. `Anthropics/SOA.lean`, `Anthropics/PBR.lean`
+   - two theories that replace the selector rather than choosing one: the SOA
+     derives it from a validated stream model, and PBR refuses one for
+     self-locating questions
+6. The `*Examples.lean` files
+   - worked cases (Sleeping Beauty variants, Incubator, Sailor's Child, Fission,
+     Finite Basic Model, ...) with exact numbers
 
 ## Theory positions modeled explicitly
 
-### 1) Centered Awakening-Count (Thirder-like)
+Each position has its own page in `docs/positions/`, with the Lean objects, the
+general results and the case studies:
 
-- Lean object: `thirderSelector`
-- Intuition: each actual awakening gets equal local mass.
-- Main result under coarse awakening evidence:
-  - `thirder_centered_heads_given_awake = 1/3`
-- Monday result:
-  - `thirder_centered_heads_given_monday = 1/2`
-
-### 2) Centered Split-World-Mass (Halfer-like centered variant)
-
-- Lean object: `halferSelector`
-- Intuition: each world has fixed total local mass, split uniformly among its
-  centered states.
-- Main result under coarse awakening evidence:
-  - `splitWorldMass_centered_heads_given_awake = 1/2`
-- Monday result in this centered model:
-  - `splitWorldMass_centered_heads_given_monday = 2/3`
-
-### 3) World-only updating (selector-free)
-
-- Lean object: `worldPosteriorOnly` in `Anthropics/SleepingBeauty.lean`
-- Intuition: update only at world level; no centered selector.
-- Result in this toy setup:
-  - `world_only_awake_heads = 1/2`
-  - `world_only_monday_heads = 1/2`
-
-### 4) Parametric Process Assumption (PPA)
-
-- Source: Onid, ["The PPA: A New Approach to Anthropics"](https://www.lesswrong.com/posts/QCCnqY54W4YPXvYLm/the-ppa-a-new-approach-to-anthropics) (LessWrong).
-- Lean objects: `ppaSelector`, `expectedObservers` in `Anthropics/PPA.lean`;
-  case studies in `Anthropics/PPAExamples.lean`.
-- Idea: split each world into **parameters** (fixed-but-unknown facts, e.g. a digit
-  of pi or the propensity for life, treated SSA-ishly) and **process** (genuine
-  randomness, treated SIA-ishly), via a map `param : W → Θ`. Weights:
-  `P(w, o) ∝ P(w) / E[n | param w, n > 0]`.
-- The parameter split is one more modeling choice. So the PPA is another selector,
-  and it makes the selector's underdetermination explicit and parametric.
-- General results:
-  - `ppa_param_mass`: the parameter marginal is `P(θ, n > 0)`, so there is no
-    presumptuousness;
-  - `ppa_worldPosterior_eq_sia`: all process (`Θ` a subsingleton) gives the SIA;
-  - `ppa_worldPosterior_eq_ssa`: all parameter (`param` injective) gives the SSA.
-- Sleeping Beauty: a real coin gives `ppa_coin_heads_given_awake = 1/3`. If the
-  coin is replaced by the parity of the googolth digit of pi, the result is
-  `ppa_pi_heads_given_awake = 1/2` and `ppa_pi_tuesday_given_awake = 1/4`.
-- Finite Basic Model: a toy grid universe with propensity as the parameter and
-  chain lengths as the process. Given "I am first in my chain":
-  - SIA: `P(high propensity) = 2/3` (presumptuous);
-  - SSA: `P(long chain) = 13/35` (Doomsday);
-  - PPA: both stay at `1/2` (`basicModel_summary`).
+| Position | Page | Lean | Sleeping Beauty, heads given awake |
+|---|---|---|---|
+| Centered Awakening-Count (Thirder-like, SIA) | [thirder.md](docs/positions/thirder.md) | `thirderSelector`, `siaSelector` | 1/3 |
+| Centered Split-World-Mass (Halfer-like, SSA) | [split-world-mass.md](docs/positions/split-world-mass.md) | `halferSelector`, `ssaSelector` | 1/2 |
+| World-only updating (selector-free) | [world-only.md](docs/positions/world-only.md) | `worldPosteriorOnly` | 1/2 |
+| Parametric Process Assumption (PPA) | [ppa.md](docs/positions/ppa.md) | `PPA.lean`, `PPAExamples.lean` | 1/3 (real coin), 1/2 (digit of pi) |
+| Stream of Observations Assumption (SOA) | [soa.md](docs/positions/soa.md) | `SOA.lean`, `SOAExamples.lean` | 1/2 |
+| Perspective-Based Reasoning (PBR) | [pbr.md](docs/positions/pbr.md) | `PBR.lean`, `PBRExamples.lean` | 1/2 |
 
 ## Why there are different numbers
 
@@ -123,6 +103,13 @@ See:
 - `sleepingBeauty_bet_faultline`
 - `FaultLines.ppa_parameter_choice_matters` (same everything, different
   parameter/process split)
+- `TwoSlot.beauty_vs_sailor` (same variables, prior and history; the SOA answers
+  differently depending on whether the variable is indexical)
+- `selfLocating_selector_arbitrary` (for a self-locating question, selectors can
+  produce every value in `[0, 1]`; PBR declines to pick one)
+- `Derivation.derivation_summary` (two world models derive the same selector and are
+  validated by the same observations, yet answer `1/2` and `1/3`: the SOA's
+  convention is the choice of world model)
 
 ## Build and check
 
@@ -130,8 +117,11 @@ From the `anthropics` directory:
 
 ```bash
 lake update
-lake build
+lake build Anthropics
 ```
+
+(`lake build` with no target does not build the library, because the lakefile
+declares no default target.)
 
 Optional:
 
@@ -141,6 +131,10 @@ lake env lean Anthropics/SleepingBeautyModel.lean
 lake env lean Anthropics/SleepingBeauty.lean
 lake env lean Anthropics/PPA.lean
 lake env lean Anthropics/PPAExamples.lean
+lake env lean Anthropics/SOA.lean
+lake env lean Anthropics/SOAExamples.lean
+lake env lean Anthropics/PBR.lean
+lake env lean Anthropics/PBRExamples.lean
 ```
 
 ## Minimal Lean orientation

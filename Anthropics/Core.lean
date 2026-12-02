@@ -157,7 +157,9 @@ def sees (M : Model W P O) (o : O) : Evidence P := fun p => M.obs p = o
 end WellPosedness
 
 /-
-  Explicitly representing Dadadarren-style "perspective" as primitive:
+  Explicitly representing Dadadarren-style "perspective" as primitive.
+  (The full PBR formalization, with no selector and no self-locating credences,
+  is in `Anthropics/PBR.lean`.)
   A perspective need not be reducible to just (world × observer × time) in the theory.
   But we can still allow such a reduction when desired.
 -/
