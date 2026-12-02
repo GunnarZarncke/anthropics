@@ -1,0 +1,15 @@
+# Lean / Lake build output and dependencies
+.lake/
+
+# LaTeX build output (sources are tracked)
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+docs/*.pdf
+
+# macOS
+.DS_Store
