@@ -90,6 +90,23 @@ the world model and its internal variables", which the post guides by simplicity
   `1/2` and `1/3`. With normalized shares, the SIA-vs-SSA difference sits in the
   world marginal, not in the selector.
 
+## What "my stream" commits to
+
+Turning a world model into streams already involves choices the post leaves implicit:
+what one stream is (in fission), when a stream ends (memory erasure), how weight
+divides among continuations, and which subjects could be mine. The
+[individuation layer](../individuation.md) makes these explicit. In its terms the SOA
+uses memory continuity, lets fission branch, and splits weight among continuations
+(`splitFlow`). This choice matters:
+
+- splitting conserves weight, so present-tense credences do not depend on future
+  branching (`now_conserving`, `split_now`);
+- copying weight instead (SIA-style) inflates the weight of the shared past and changes
+  the prediction of the next observation: in duplication, `P(I see room A)` is `3/4`
+  when splitting and `2/3` when copying (`flow_faultline`);
+- a memory cut acts like a branch: forgetful Beauty on Wednesday answers like the
+  duplicated Beauty in room A (`cut_eq_branch`).
+
 ## Left abstract
 
 As the post leaves them informal: the actual (uncomputable) universal prior,

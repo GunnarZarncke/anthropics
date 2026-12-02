@@ -11,3 +11,6 @@ import Anthropics.SOAExamples
 
 import Anthropics.PBR
 import Anthropics.PBRExamples
+
+import Anthropics.Individuation
+import Anthropics.IndividuationExamples

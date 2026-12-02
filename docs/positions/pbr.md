@@ -38,6 +38,23 @@
 - Incubator: fixed creation per room gives no value (`fixed_no_value`; SSA says
   `1/100`), random assignment gives `assigned_credence = 1/100`.
 
+## Relation to the SOA
+
+In the terms of the [individuation layer](../individuation.md), PBR uses no flow: it
+puts no measure on which branch or which root is mine.
+So it refuses "I will see room A" after a duplication (`pbr_room_no_value`), where the
+SOA's split flow says `3/4`. It also double-halves "heads given room A"
+(`pbr_heads_roomA = 1/2`), where the SOA says `2/3`.
+
+PBR is not free of individuation, though. **We assume** that the first-person evidence is
+what the present perspective contains, memories included, i.e. the stream along my
+path (`streamOf`). The post does not spell this out. Under this assumption, whether
+memory erasure ends a subject changes PBR's answer: forgetful Beauty on Wednesday gets
+`1/2` with the memory cut (`Forgetful.pbr_cut`) and `1` without it
+(`Forgetful.pbr_memory`, `pbr_individuation_matters`). If only the momentary
+observation counted as evidence, both would give `1/2` (`pbr_momentary`). PBR's
+counterpart of the SOA's "my stream" is therefore "my evidence".
+
 ## Caveat
 
 Conditioning on "*someone* in `w` has this experience" would be FNC, which the
