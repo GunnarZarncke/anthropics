@@ -38,6 +38,14 @@
 - Incubator: fixed creation per room gives no value (`fixed_no_value`; SSA says
   `1/100`), random assignment gives `assigned_credence = 1/100`.
 
+## Relation to the SOA
+
+In the terms of the [individuation layer](../individuation.md), PBR accepts any
+individuation but no flow: it puts no measure on which branch or which root is mine.
+So it refuses "I will see room A" after a duplication (`pbr_room_no_value`), where the
+SOA's split flow says `3/4`. It also double-halves "heads given room A"
+(`pbr_heads_roomA = 1/2`), where the SOA says `2/3`.
+
 ## Caveat
 
 Conditioning on "*someone* in `w` has this experience" would be FNC, which the
