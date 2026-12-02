@@ -116,7 +116,7 @@ general results and the case studies:
 | World-only updating (selector-free) | [world-only.md](docs/positions/world-only.md) | `worldPosteriorOnly` | none | 1/2 |
 | Parametric Process Assumption (PPA) | [ppa.md](docs/positions/ppa.md) | `PPA.lean`, `PPAExamples.lean` | trivial or memory / root shares from parameter split | 1/3 (real coin), 1/2 (digit of pi) |
 | Stream of Observations Assumption (SOA) | [soa.md](docs/positions/soa.md) | `SOA.lean`, `SOAExamples.lean` | memory continuity, branching / `splitFlow` | 1/2 |
-| Perspective-Based Reasoning (PBR) | [pbr.md](docs/positions/pbr.md) | `PBR.lean`, `PBRExamples.lean` | any / no flow | 1/2 |
+| Perspective-Based Reasoning (PBR) | [pbr.md](docs/positions/pbr.md) | `PBR.lean`, `PBRExamples.lean` | memory continuity (assumed: evidence includes memories) / no flow | 1/2 |
 
 The "Individuation / flow" column refers to the [individuation layer](docs/individuation.md).
 
@@ -142,6 +142,9 @@ See:
   splitting vs copying weight at a fission changes the answer and the prediction of
   my next observation)
 - `Duplication.candidates_matter` (same everything, different candidate set)
+- `Forgetful.pbr_individuation_matters` (PBR has no flow, but with memories counted as
+  evidence, whether memory erasure ends a subject still changes its answer: `1/2` vs
+  `1`)
 
 ## Build and check
 

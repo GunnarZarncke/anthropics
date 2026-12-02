@@ -73,8 +73,19 @@ trivial individuation, where every moment is its own subject
 | SSA / SIA on awakenings (core model) | trivial: every moment its own subject | root shares are the selector | moments |
 | SOA | memory continuity; fission branches | `split` (derived from the world model) | subjects (streams) |
 | SIA with streams | same | `copy` | subjects |
-| PBR | any | none: no measure over branches or roots | only propositions that agree across candidate paths |
+| PBR | memory continuity, *assumed*: evidence is the stream along my path (see below) | none: no measure over branches or roots | world questions by existence of a state with my evidence (`worldContent`); no value for questions on which states sharing my evidence disagree |
 | PPA | trivial or memory | root shares from the parameter/process split | moments |
+
+### PBR's assumption
+
+PBR needs no flow, but it still has to say what *my evidence* is. We assume it is the
+moment's whole stream (`streamOf`): what the present perspective contains, memories
+included. The PBR post does not say this; it is our reading of it. Under this assumption
+the individuation (memory cut or not) changes PBR's answers (`pbr_individuation_matters`
+below). With only the momentary observation as evidence, it would not
+(`pbr_momentary`). The candidate set would also matter, through the self-locating
+test: with fewer states sharing my evidence, fewer questions are refused. This follows
+from the definition of `pbrCredence` but is not stated as a theorem.
 
 ## Case studies
 
@@ -105,6 +116,10 @@ prior, moments, observations and individuation; only the flow differs:
   answer (`cut_heads_wednesday`, `cut_eq_branch`): a memory cut acts like a branch.
 - Without it, she remembers both awakenings and Wednesday reveals the coin
   (`memory_heads_wednesday`).
+- PBR, with the stream as evidence: `1/2` with the cut (`pbr_cut`), `1` without
+  (`pbr_memory`), so PBR's answer depends on the individuation
+  (`pbr_individuation_matters`). With momentary evidence only, `1/2` either way
+  (`pbr_momentary`).
 
 ## Not covered
 

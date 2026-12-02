@@ -32,7 +32,10 @@ open StreamSource Individuation
 2. **Forgetful Beauty, with and without the memory cut.** With the cut (the Monday memory
    is erased on tails, so Tuesday starts a new subject), Wednesday gives `2/3`, the
    duplication answer (`cut_eq_branch`). Without the cut she remembers both awakenings,
-   and Wednesday reveals the coin (`memory_heads_wednesday = 1`).
+   and Wednesday reveals the coin (`memory_heads_wednesday = 1`). PBR, assuming its
+   evidence is the stream (memories included), gives `1/2` with the cut and `1` without
+   (`pbr_individuation_matters`); with momentary evidence, `1/2` either way
+   (`pbr_momentary`).
 -/
 
 /-!
@@ -464,6 +467,82 @@ theorem memory_heads_wednesday :
       Centered.worldOf, memory_flow]
 
 end Memory
+
+/-!
+### PBR on Wednesday
+
+PBR needs no flow, but it still needs to say what *my evidence* is. We **assume** it is the
+moment's whole stream (`streamOf`): what the present perspective contains, memories
+included. The PBR source does not state this; it is our reading. With that assumption the
+individuation (memory cut or not) changes PBR's answer (`pbr_cut`, `pbr_memory`). With only
+the momentary observation as evidence, it would not (`pbr_momentary`).
+-/
+
+section PBR
+
+private lemma univ_world : (Finset.univ : Finset World) = {World.heads, World.tails} := by
+  ext w; cases w <;> simp
+
+/-- With the cut, a Wednesday moment with stream `[awake, wednesday]` exists in both worlds. -/
+lemma cut_worldContent (w : World) :
+    worldContent (fun m : Moment => cut.streamOf model m = [.awake, .wednesday]) w := by
+  cases w
+  · exact ⟨.hWed, rfl, by simp⟩
+  · exact ⟨.tWed, rfl, by simp⟩
+
+/-- Without the cut, only the heads world has a moment with stream `[awake, wednesday]`. -/
+lemma memory_worldContent (w : World) :
+    worldContent (fun m : Moment => memory.streamOf model m = [.awake, .wednesday]) w ↔
+      w = .heads := by
+  constructor
+  · rintro ⟨m, hm, hs⟩
+    cases m <;> simp at hs; all_goals (subst hm; rfl)
+  · rintro rfl
+    exact ⟨.hWed, rfl, by simp⟩
+
+/-- PBR with the memory cut: Wednesday is uninformative, `1/2`. -/
+theorem pbr_cut :
+    pbrCredence fairPrior (fun m : Moment => cut.streamOf model m = [.awake, .wednesday])
+      isHeads = some (1 / 2) := by
+  show pbrCredence fairPrior _ (fun p => Centered.worldOf p = World.heads) = _
+  rw [pbrCredence_world]
+  simp [-cut_stream, worldPosteriorOnly, worldEvidenceMass, worldPostWeight, cut_worldContent,
+    univ_world]
+  norm_num
+
+/-- PBR without the cut: Wednesday's stream reveals the coin, `1`. -/
+theorem pbr_memory :
+    pbrCredence fairPrior (fun m : Moment => memory.streamOf model m = [.awake, .wednesday])
+      isHeads = some 1 := by
+  show pbrCredence fairPrior _ (fun p => Centered.worldOf p = World.heads) = _
+  rw [pbrCredence_world]
+  simp [-memory_stream, worldPosteriorOnly, worldEvidenceMass, worldPostWeight,
+    memory_worldContent, univ_world]
+
+/-- With only the momentary observation as evidence, PBR gives `1/2` under either
+individuation: the individuation enters PBR only through the stream-as-evidence assumption. -/
+theorem pbr_momentary :
+    pbrCredence fairPrior (fun m : Moment => model.obs m = .wednesday) isHeads = some (1 / 2) := by
+  show pbrCredence fairPrior _ (fun p => Centered.worldOf p = World.heads) = _
+  rw [pbrCredence_world]
+  have h : ∀ w : World, worldContent (fun m : Moment => model.obs m = .wednesday) w := by
+    intro w; cases w
+    · exact ⟨.hWed, rfl, rfl⟩
+    · exact ⟨.tWed, rfl, rfl⟩
+  simp [worldPosteriorOnly, worldEvidenceMass, worldPostWeight, h, univ_world]
+  norm_num
+
+/-- **PBR depends on the individuation.** Same moments, observations and prior; only whether
+Tuesday continues Monday differs. -/
+theorem pbr_individuation_matters :
+    pbrCredence fairPrior (fun m : Moment => cut.streamOf model m = [.awake, .wednesday])
+        isHeads ≠
+      pbrCredence fairPrior (fun m : Moment => memory.streamOf model m = [.awake, .wednesday])
+        isHeads := by
+  rw [pbr_cut, pbr_memory]
+  norm_num
+
+end PBR
 
 end Forgetful
 
